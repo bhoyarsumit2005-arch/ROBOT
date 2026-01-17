@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Robo Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="container">
+<h1>🤖 Robo Assistant</h1>
+<p>Welcome, {{ session['user'] }}</p>
+
+<div class="chat-box">
+{% for m in history %}
+<p class="user"><b>You:</b> {{ m.user_text }}</p>
+<p class="bot"><b>Robo:</b> {{ m.bot_reply }}</p>
+{% endfor %}
+</div>
+
+<form method="POST" action="/chat">
+<input name="command" placeholder="Type or speak..." required>
+<button type="submit">Send</button>
+<button type="button" onclick="startListening()">🎤 Speak</button>
+</form>
+
+<h3 style="color:yellow">{{ reply }}</h3>
+
+<a href="/logout"><button class="logout">Logout</button></a>
+</div>
+
+<script>
+function startListening(){
+ let recog = new webkitSpeechRecognition();
+ recog.lang = "en-US";
+ recog.start();
+ recog.onresult = function(e){
+  document.querySelector("input").value = e.results[0][0].transcript;
+ }
+}
+</script>
+</body>
+</html>
